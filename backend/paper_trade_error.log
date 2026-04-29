@@ -293848,3 +293848,397 @@ Traceback (most recent call last):
                                                  ^^^^^^^
 UnboundLocalError: cannot access local variable 'metrics' where it is not associated with a value
 2026-04-27 15:59:56,834 WARNING No valid trades for BTC/USD v7; skipping summary write. Skipped: 914, Invalid: 0
+2026-04-28 22:05:42,308 INFO package: mysql.connector.plugins
+2026-04-28 22:05:42,310 INFO plugin_name: mysql_native_password
+2026-04-28 22:05:42,311 INFO AUTHENTICATION_PLUGIN_CLASS: MySQLNativePasswordAuthPlugin
+2026-04-28 22:05:43,037 ERROR Error saving paper trading results for BTC/USD meanrev_tf: 1054 (42S22): Unknown column 'symbol_id' in 'WHERE'
+Traceback (most recent call last):
+  File "D:\OneDrive\codebase\pinescripts-1\backend\paper_trading\paper_trade_backtrader_alpaca.py", line 135, in save_paper_to_db
+    cur.execute(
+    ~~~~~~~~~~~^
+         "DELETE FROM trades WHERE symbol_id = %s AND version = %s AND mode = 'paper'",
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         (symbol_id, version),
+         ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\rcald\AppData\Roaming\Python\Python314\site-packages\mysql\connector\cursor.py", line 416, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        read_timeout=self._read_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        write_timeout=self._write_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\rcald\AppData\Roaming\Python\Python314\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\rcald\AppData\Roaming\Python\Python314\site-packages\mysql\connector\_decorating.py", line 89, in handle_cnx_method
+    raise err
+  File "C:\Users\rcald\AppData\Roaming\Python\Python314\site-packages\mysql\connector\_decorating.py", line 85, in handle_cnx_method
+    return cnx_method(cnx, *args, **kwargs)
+  File "C:\Users\rcald\AppData\Roaming\Python\Python314\site-packages\mysql\connector\connection.py", line 984, in cmd_query
+    result = self._handle_result(
+        self._send_cmd(
+    ...<6 lines>...
+        write_timeout,
+    )
+  File "C:\Users\rcald\AppData\Roaming\Python\Python314\site-packages\mysql\connector\_decorating.py", line 89, in handle_cnx_method
+    raise err
+  File "C:\Users\rcald\AppData\Roaming\Python\Python314\site-packages\mysql\connector\_decorating.py", line 85, in handle_cnx_method
+    return cnx_method(cnx, *args, **kwargs)
+  File "C:\Users\rcald\AppData\Roaming\Python\Python314\site-packages\mysql\connector\connection.py", line 745, in _handle_result
+    raise get_exception(packet)
+mysql.connector.errors.ProgrammingError: 1054 (42S22): Unknown column 'symbol_id' in 'WHERE'
+2026-04-28 22:06:12,495 INFO package: mysql.connector.plugins
+2026-04-28 22:06:12,495 INFO plugin_name: mysql_native_password
+2026-04-28 22:06:12,496 INFO AUTHENTICATION_PLUGIN_CLASS: MySQLNativePasswordAuthPlugin
+2026-04-28 22:06:13,379 INFO Paper results saved: BTC/USD meanrev_tf new=11 skipped=0 net=0.0%
+2026-04-28 22:19:38,455 ERROR Failed to get ticker 'BTC/USD' reason: Expecting value: line 1 column 1 (char 0)
+2026-04-28 22:19:38,792 ERROR HTTP Error 500: <!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>Yahoo</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,minimal-ui">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <style>
+      html {
+          height: 100%;
+      }
+      body {
+          background: #fafafc url(https://s.yimg.com/nn/img/sad-panda-201402200631.png) 50% 50%;
+          background-size: cover;
+          height: 100%;
+          text-align: center;
+          font: 300 18px "helvetica neue", helvetica, verdana, tahoma, arial, sans-serif;
+          margin: 0;
+      }
+      table {
+          height: 100%;
+          width: 100%;
+          table-layout: fixed;
+          border-collapse: collapse;
+          border-spacing: 0;
+          border: none;
+      }
+      h1 {
+          font-size: 42px;
+          font-weight: 400;
+          color: #400090;
+      }
+      p {
+          color: #1A1A1A;
+      }
+      #message-1 {
+          font-weight: bold;
+          margin: 0;
+      }
+      #message-2 {
+          display: inline-block;
+          *display: inline;
+          zoom: 1;
+          max-width: 17em;
+          _width: 17em;
+      }
+      </style>
+      <script>
+      
+      </script>
+  </head>
+  <body>
+  <!-- status code : 500 -->
+  <!-- Unknown Host -->
+  <!-- host machine: ats-ncache-api--production-bf1-58545884c9-xj7bt -->
+  <!-- timestamp: 1777432778.728 -->
+  <!-- url: https://default.finance-yql-production.finance-k8s.omega.yahoo.com/v10/finance/quoteSummary/BTC/USD?modules=financialData%2CquoteType%2CdefaultKeyStatistics%2CassetProfile%2CsummaryDetail&corsDomain=finance.yahoo.com&formatted=false&symbol=BTC%2FUSD&crumb=cD6eohMYn6o-->
+  <script type="text/javascript">
+    function buildUrl(url, parameters){
+      var qs = [];
+      for(var key in parameters) {
+        var value = parameters[key];
+        qs.push(encodeURIComponent(key) + "=" + encodeURIComponent(value));
+      }
+      url = url + "?" + qs.join('&');
+      return url;
+    }
+
+    function generateBRBMarkup(site) {
+      params.source = 'brb';
+      generateBeaconMarkup(params);
+      var englishHeader = 'Will be right back...';
+      var englishMessage1 = 'Thank you for your patience.';
+      var englishMessage2 = 'Our engineers are working quickly to resolve the issue.';
+      var defaultLogoStyle = '';
+      var siteDataMap = {
+        'default': {
+          logo: 'https://s.yimg.com/rz/p/yahoo_frontpage_en-US_s_f_p_205x58_frontpage.png',
+          logoAlt: 'Yahoo Logo',
+          logoStyle: defaultLogoStyle,
+          header: englishHeader,
+          message1: englishMessage1,
+          message2: englishMessage2
+        }
+      };
+
+      var siteDetails = siteDataMap['default'];
+
+      document.write('<table><tbody><tr><td>');
+      document.write('<div id="content">');
+      document.write('<img src="' + siteDetails['logo'] + '" alt="' + siteDetails['logoAlt'] + '" style="' + siteDetails['logoStyle'] + '">');
+      document.write('<h1 style="margin-top:20px;">' + siteDetails['header'] + '</h1>');
+      document.write('<p id="message-1">' + siteDetails['message1'] + '</p>');
+      document.write('<p id="message-2">' + siteDetails['message2'] + '</p>');
+      document.write('</div>');
+      document.write('</td></tr></tbody></table>');
+    }
+
+    function generateBeaconMarkup(params) {
+        document.write('<img src="' + buildUrl('//geo.yahoo.com/b', params) + '" style="display:none;" width="0px" height="0px"/>');
+        var beacon = new Image();
+        beacon.src = buildUrl('//bcn.fp.yahoo.com/p', params);
+    }
+
+    var hostname = window.location.hostname;
+    var device = 'desktop';
+    var ynet = ('-' === '1');
+    var time = new Date().getTime();
+    var params = {
+        s: '1197757129',
+        t: time,
+        err_url: document.URL,
+        err: '500',
+        test: '-',
+        ats_host: 'ats-ncache-api--production-bf1-58545884c9-xj7bt',
+        rid: '-',
+        message: 'Unknown Host'
+    };
+
+    if(ynet) {
+        document.write('<div style="height: 5px; background-color: red;"></div>');
+    }
+    generateBRBMarkup(hostname, params);
+
+  </script>
+  <noscript>
+  <table>
+    <tbody>
+      <tr>
+        <td>
+          <div id="englishContent">
+            <h1 style="margin-top:20px;">Will be right back...</h1>
+            <p id="message-1">Thank you for your patience.</p>
+            <p id="message-2">Our engineers are working quickly to resolve the issue.</p>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  </noscript>
+  </body>
+</html>
+
+2026-04-28 22:19:39,092 ERROR 
+1 Failed download:
+2026-04-28 22:19:39,092 ERROR ['BTC/USD']: YFException("Failed to parse json response from Yahoo Finance: {'code': 'Not Found', 'description': 'HTTP 404 Not Found'}")
+2026-04-28 22:19:39,097 ERROR No data returned from Yahoo Finance for BTC/USD
+2026-04-28 22:21:39,942 ERROR Failed to get ticker 'BTC/USD' reason: Expecting value: line 1 column 1 (char 0)
+2026-04-28 22:21:40,222 ERROR HTTP Error 500: <!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>Yahoo</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,minimal-ui">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <style>
+      html {
+          height: 100%;
+      }
+      body {
+          background: #fafafc url(https://s.yimg.com/nn/img/sad-panda-201402200631.png) 50% 50%;
+          background-size: cover;
+          height: 100%;
+          text-align: center;
+          font: 300 18px "helvetica neue", helvetica, verdana, tahoma, arial, sans-serif;
+          margin: 0;
+      }
+      table {
+          height: 100%;
+          width: 100%;
+          table-layout: fixed;
+          border-collapse: collapse;
+          border-spacing: 0;
+          border: none;
+      }
+      h1 {
+          font-size: 42px;
+          font-weight: 400;
+          color: #400090;
+      }
+      p {
+          color: #1A1A1A;
+      }
+      #message-1 {
+          font-weight: bold;
+          margin: 0;
+      }
+      #message-2 {
+          display: inline-block;
+          *display: inline;
+          zoom: 1;
+          max-width: 17em;
+          _width: 17em;
+      }
+      </style>
+      <script>
+      
+      </script>
+  </head>
+  <body>
+  <!-- status code : 500 -->
+  <!-- Unknown Host -->
+  <!-- host machine: ats-ncache-api--production-bf1-58545884c9-xj7bt -->
+  <!-- timestamp: 1777432900.157 -->
+  <!-- url: https://default.finance-yql-production.finance-k8s.omega.yahoo.com/v10/finance/quoteSummary/BTC/USD?modules=financialData%2CquoteType%2CdefaultKeyStatistics%2CassetProfile%2CsummaryDetail&corsDomain=finance.yahoo.com&formatted=false&symbol=BTC%2FUSD&crumb=cD6eohMYn6o-->
+  <script type="text/javascript">
+    function buildUrl(url, parameters){
+      var qs = [];
+      for(var key in parameters) {
+        var value = parameters[key];
+        qs.push(encodeURIComponent(key) + "=" + encodeURIComponent(value));
+      }
+      url = url + "?" + qs.join('&');
+      return url;
+    }
+
+    function generateBRBMarkup(site) {
+      params.source = 'brb';
+      generateBeaconMarkup(params);
+      var englishHeader = 'Will be right back...';
+      var englishMessage1 = 'Thank you for your patience.';
+      var englishMessage2 = 'Our engineers are working quickly to resolve the issue.';
+      var defaultLogoStyle = '';
+      var siteDataMap = {
+        'default': {
+          logo: 'https://s.yimg.com/rz/p/yahoo_frontpage_en-US_s_f_p_205x58_frontpage.png',
+          logoAlt: 'Yahoo Logo',
+          logoStyle: defaultLogoStyle,
+          header: englishHeader,
+          message1: englishMessage1,
+          message2: englishMessage2
+        }
+      };
+
+      var siteDetails = siteDataMap['default'];
+
+      document.write('<table><tbody><tr><td>');
+      document.write('<div id="content">');
+      document.write('<img src="' + siteDetails['logo'] + '" alt="' + siteDetails['logoAlt'] + '" style="' + siteDetails['logoStyle'] + '">');
+      document.write('<h1 style="margin-top:20px;">' + siteDetails['header'] + '</h1>');
+      document.write('<p id="message-1">' + siteDetails['message1'] + '</p>');
+      document.write('<p id="message-2">' + siteDetails['message2'] + '</p>');
+      document.write('</div>');
+      document.write('</td></tr></tbody></table>');
+    }
+
+    function generateBeaconMarkup(params) {
+        document.write('<img src="' + buildUrl('//geo.yahoo.com/b', params) + '" style="display:none;" width="0px" height="0px"/>');
+        var beacon = new Image();
+        beacon.src = buildUrl('//bcn.fp.yahoo.com/p', params);
+    }
+
+    var hostname = window.location.hostname;
+    var device = 'desktop';
+    var ynet = ('-' === '1');
+    var time = new Date().getTime();
+    var params = {
+        s: '1197757129',
+        t: time,
+        err_url: document.URL,
+        err: '500',
+        test: '-',
+        ats_host: 'ats-ncache-api--production-bf1-58545884c9-xj7bt',
+        rid: '-',
+        message: 'Unknown Host'
+    };
+
+    if(ynet) {
+        document.write('<div style="height: 5px; background-color: red;"></div>');
+    }
+    generateBRBMarkup(hostname, params);
+
+  </script>
+  <noscript>
+  <table>
+    <tbody>
+      <tr>
+        <td>
+          <div id="englishContent">
+            <h1 style="margin-top:20px;">Will be right back...</h1>
+            <p id="message-1">Thank you for your patience.</p>
+            <p id="message-2">Our engineers are working quickly to resolve the issue.</p>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  </noscript>
+  </body>
+</html>
+
+2026-04-28 22:21:40,599 ERROR 
+1 Failed download:
+2026-04-28 22:21:40,600 ERROR ['BTC/USD']: YFException("Failed to parse json response from Yahoo Finance: {'code': 'Not Found', 'description': 'HTTP 404 Not Found'}")
+2026-04-28 22:21:40,644 ERROR No data returned from Yahoo Finance for BTC/USD
+2026-04-28 22:25:11,455 ERROR Alpaca API error: {"message":"invalid symbol: BTCUSD does not match ^[A-Z]+x?/[A-Z]+$"}
+
+2026-04-28 22:25:46,927 ERROR Error saving paper trading results for BTC/USD v7: name 'os' is not defined
+Traceback (most recent call last):
+  File "D:\OneDrive\codebase\pinescripts-1\backend\paper_trading\paper_trade_backtrader_alpaca.py", line 119, in save_paper_to_db
+    from backend.backtest_backtrader_alpaca import get_db_conn
+ModuleNotFoundError: No module named 'backend'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\OneDrive\codebase\pinescripts-1\backend\paper_trading\paper_trade_backtrader_alpaca.py", line 123, in save_paper_to_db
+    from backend.backtest_backtrader_alpaca import get_db_conn
+  File "D:\OneDrive\codebase\pinescripts-1\backend\backtest_backtrader_alpaca.py", line 68, in <module>
+    ALPACA_API_KEY    = os.getenv("ALPACA_API_KEY")    or os.getenv("ALPACA_PAPER_API_KEY")
+                        ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+2026-04-28 22:26:00,980 ERROR Error saving paper trading results for BTC/USD v7: name 'os' is not defined
+Traceback (most recent call last):
+  File "D:\OneDrive\codebase\pinescripts-1\backend\paper_trading\paper_trade_backtrader_alpaca.py", line 119, in save_paper_to_db
+    from backend.backtest_backtrader_alpaca import get_db_conn
+ModuleNotFoundError: No module named 'backend'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\OneDrive\codebase\pinescripts-1\backend\paper_trading\paper_trade_backtrader_alpaca.py", line 123, in save_paper_to_db
+    from backend.backtest_backtrader_alpaca import get_db_conn
+  File "D:\OneDrive\codebase\pinescripts-1\backend\backtest_backtrader_alpaca.py", line 68, in <module>
+    ALPACA_API_KEY    = os.getenv("ALPACA_API_KEY")    or os.getenv("ALPACA_PAPER_API_KEY")
+                        ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+2026-04-28 22:26:16,570 ERROR Error saving paper trading results for BTC/USD v7: name 'os' is not defined
+Traceback (most recent call last):
+  File "D:\OneDrive\codebase\pinescripts-1\backend\paper_trading\paper_trade_backtrader_alpaca.py", line 119, in save_paper_to_db
+    from backend.backtest_backtrader_alpaca import get_db_conn
+ModuleNotFoundError: No module named 'backend'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\OneDrive\codebase\pinescripts-1\backend\paper_trading\paper_trade_backtrader_alpaca.py", line 123, in save_paper_to_db
+    from backend.backtest_backtrader_alpaca import get_db_conn
+  File "D:\OneDrive\codebase\pinescripts-1\backend\backtest_backtrader_alpaca.py", line 68, in <module>
+    ALPACA_API_KEY    = os.getenv("ALPACA_API_KEY")    or os.getenv("ALPACA_PAPER_API_KEY")
+                        ^^
+NameError: name 'os' is not defined. Did you forget to import 'os'?
+2026-04-28 22:26:47,788 INFO Paper results saved: BTC/USD v7 new=2 skipped=215 net=2.4%
